@@ -1,0 +1,17 @@
+
+import random
+
+w = [random.randint(0, 10) for i in range(5)]
+
+for i in range(10):
+    w.sort(reverse=True)
+
+    a = w[0]
+    b = w[1]
+    c = w[2]
+
+    for j in range(3, 5):
+        w[j] = (a + b + c) // 3
+
+print("Best solution:", w[0])
+print("Maximum value:", w[0]*w[0])
