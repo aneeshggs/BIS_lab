@@ -1,0 +1,25 @@
+
+import random
+
+p = [''.join(random.choice('01') for j in range(4)) for i in range(5)]
+
+for i in range(10):
+    p.sort(key=lambda x: int(x, 2)**2, reverse=True)
+
+    a = p[0]
+    b = p[1]
+
+    c = a[:2] + b[2:]
+    c = list(c)
+
+    j = random.randint(0, 3)
+    c[j] = '1' if c[j] == '0' else '0'
+
+    p[-1] = ''.join(c)
+
+best = max(p, key=lambda x: int(x, 2)**2)
+
+x = int(best, 2)
+
+print("Best solution:", x)
+print("Maximum value:", x*x)
