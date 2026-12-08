@@ -1,0 +1,14 @@
+
+import random
+
+p = [random.randint(0, 10) for i in range(5)]
+best = max(p)
+
+for i in range(10):
+    for j in range(5):
+        p[j] = (p[j] + best) // 2
+        if p[j] > best:
+            best = p[j]
+
+print("Best solution:", best)
+print("Maximum value:", best * best)
