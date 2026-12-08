@@ -1,0 +1,19 @@
+
+import random
+
+n = [random.randint(0, 10) for i in range(5)]
+
+for i in range(10):
+    for j in range(5):
+        new = n[j] + random.randint(-2, 2)
+        new = max(0, min(10, new))
+
+        if new*new > n[j]*n[j]:
+            n[j] = new
+
+    n[random.randint(0, 4)] = random.randint(0, 10)
+
+best = max(n)
+
+print("Best solution:", best)
+print("Maximum value:", best*best)
