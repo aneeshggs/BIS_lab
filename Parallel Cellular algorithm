@@ -1,0 +1,29 @@
+
+import random
+
+grid = [[random.randint(0, 10) for j in range(3)] for i in range(3)]
+
+for k in range(10):
+    new = [row[:] for row in grid]
+
+    for i in range(3):
+        for j in range(3):
+            neighbours = [grid[i][j]]
+
+            if i > 0:
+                neighbours.append(grid[i-1][j])
+            if i < 2:
+                neighbours.append(grid[i+1][j])
+            if j > 0:
+                neighbours.append(grid[i][j-1])
+            if j < 2:
+                neighbours.append(grid[i][j+1])
+
+            new[i][j] = max(neighbours)
+
+    grid = new
+
+best = max(max(row) for row in grid)
+
+print("Best solution:", best)
+print("Maximum value:", best*best)
