@@ -1,0 +1,18 @@
+
+import random
+
+p = [random.randint(1, 10) for i in range(5)]
+
+for i in range(10):
+    p.sort(key=lambda x: x*x, reverse=True)
+    a = p[0]
+    b = p[1]
+
+    c = (a + b) // 2
+    c = c + random.randint(-1, 1)
+
+    c = max(1, min(10, c))
+    p[-1] = c
+
+print("Best solution:", p[0])
+print("Maximum value:", p[0] * p[0])
